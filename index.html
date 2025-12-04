@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>George's Jewelry - Where Every Piece Tells Your Story</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #faf9f7;
+            --text-color: #1a1a1a;
+            --accent-color: #8b7355;
+            --light-accent: #d4a574;
+            --soft-gray: #f5f4f2;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            font-weight: 300;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 5vw;
+            background: rgba(250, 249, 247, 0.9);
+            backdrop-filter: blur(10px);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        nav.visible {
+            transform: translateY(0);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        nav a:hover {
+            opacity: 0.6;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            position: fixed;
+            top: 2rem;
+            right: 2rem;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1613945408510-0be25b4ebe40?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw1N3x8bHV4dXJ5JTIwZGlhbW9uZCUyMGpld2VscnklMjBkYXJrJTIwYmFja2dyb3VuZCUyMGVsZWdhbnR8ZW58MHwwfHx8MTc2NDg2MTA5Nnww&ixlib=rb-4.1.0&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 1s ease 0.3s forwards;
+            font-weight: 300;
+        }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Sections */
+        section {
+            padding: clamp(4rem, 10vw, 8rem) 5vw;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .full-width {
+            max-width: none;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        /* Problem Section */
+        .problem {
+            text-align: center;
+        }
+
+        .problem h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 2rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .problem p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* Meet the Hero */
+        .meet-hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(3rem, 8vw, 6rem);
+            align-items: center;
+            padding: clamp(4rem, 10vw, 8rem) 5vw;
+        }
+
+        .story-content h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 2rem;
+        }
+
+        .story-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .story-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Transformation Timeline */
+        .transformation {
+            background: var(--soft-gray);
+            padding: clamp(4rem, 10vw, 8rem) 0;
+        }
+
+        .timeline-container {
+            overflow-x: auto;
+            padding: 0 5vw 2rem;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) var(--soft-gray);
+        }
+
+        .timeline {
+            display: flex;
+            gap: 3rem;
+            min-width: fit-content;
+            position: relative;
+        }
+
+        .timeline-card {
+            flex: 0 0 300px;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .timeline-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .timeline-card p {
+            line-height: 1.7;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonial {
+            max-width: 800px;
+            margin: 0 auto clamp(3rem, 8vw, 6rem);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .testimonial.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial blockquote {
+            font-size: clamp(1.3rem, 3vw, 1.8rem);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .testimonial cite {
+            font-style: normal;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        /* Services */
+        .services {
+            background: var(--bg-color);
+        }
+
+        .services h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .service {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .service.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .service h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .service p {
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: clamp(4rem, 10vw, 8rem) 0;
+            background: white;
+        }
+
+        .gallery h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            margin-bottom: clamp(3rem, 6vw, 5rem);
+            padding: 0 5vw;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-credits {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            opacity: 0.6;
+        }
+
+        /* Contact Section */
+        .invitation {
+            padding: clamp(4rem, 10vw, 8rem) 5vw;
+            background: linear-gradient(135deg, var(--soft-gray) 0%, white 100%);
+            text-align: center;
+        }
+
+        .invitation h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+        }
+
+        .invitation p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        #contactForm {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        #contactForm input,
+        #contactForm textarea {
+            padding: 1rem 1.5rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            transition: border-color 0.3s ease;
+        }
+
+        #contactForm input:focus,
+        #contactForm textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+
+        #contactForm textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        #contactForm button {
+            padding: 1.2rem 3rem;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #contactForm button:hover:not(:disabled) {
+            background: var(--light-accent);
+            transform: translateY(-2px);
+        }
+
+        #contactForm button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        #formStatus {
+            font-weight: 500;
+            margin-top: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            padding: 3rem 5vw;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--light-accent);
+            text-decoration: none;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            nav {
+                background: var(--bg-color);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                width: 100%;
+                height: 100vh;
+                padding: 5rem 2rem;
+            }
+
+            nav.active {
+                transform: translateX(0);
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .meet-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .timeline-card {
+                flex: 0 0 250px;
+            }
+        }
+
+        /* Scroll reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <button class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1>George's Jewelry</h1>
+            <p>Every diamond has a story. Every moment deserves forever.</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem reveal">
+        <h2>You deserve better than mass-produced moments</h2>
+        <p>Your jewelry should be as unique as your story. Not pulled from a case, but crafted with care. Not just another sale, but a piece of your legacy.</p>
+    </section>
+
+    <!-- Meet the Hero -->
+    <section class="meet-hero reveal" id="story">
+        <div class="story-content">
+            <h2>Twenty Years of Stories</h2>
+            <p>George didn't start in jewelry. He started with a promise—to his grandmother who gave him her wedding ring before she passed. "Fix it," she said. "Keep it beautiful."</p>
+            <p>That ring taught him something: jewelry isn't about metal and stones. It's about memories, promises, and the moments that matter most.</p>
+            <p>For 20 years, from our workshop on French Street, we've been the keepers of your stories. Every repair, every custom piece, every consultation—it's personal.</p>
+        </div>
+        <div class="story-image">
+            <img src="https://images.unsplash.com/photo-1674329042475-de1a95b4ca62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMDd8fGpld2VscnklMjBkaXNwbGF5JTIwdmVsdmV0JTIwbHV4dXJ5fGVufDB8MHx8fDE3NjQ4MjU1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry craftsmanship">
+        </div>
+    </section>
+
+    <!-- Transformation Timeline -->
+    <section class="transformation full-width">
+        <h2 style="text-align: center; margin-bottom: 3rem; font-size: clamp(2rem, 5vw, 3.5rem); padding: 0 5vw;">The Journey of Your Piece</h2>
+        <div class="timeline-container">
+            <div class="timeline">
+                <div class="timeline-card">
+                    <h3>Your Vision</h3>
+                    <p>You walk in with an idea, a feeling, or sometimes just a hope. We listen—really listen—to understand not just what you want, but why it matters.</p>
+                </div>
+                <div class="timeline-card">
+                    <h3>The Design</h3>
+                    <p>Together, we sketch your dreams. Every curve, every stone placement, every detail is considered. This is where magic begins to take shape.</p>
+                </div>
+                <div class="timeline-card">
+                    <h3>The Craft</h3>
+                    <p>In our workshop, skilled hands bring your vision to life. Traditional techniques meet modern precision. Every piece is crafted, not manufactured.</p>
+                </div>
+                <div class="timeline-card">
+                    <h3>The Moment</h3>
+                    <p>The reveal. The proposal. The anniversary. The gift. This is what we work for—that moment when jewelry becomes memory.</p>
+                </div>
+                <div class="timeline-card">
+                    <h3>Forever Care</h3>
+                    <p>Your story doesn't end at purchase. We're here for cleanings, repairs, and reimaginings. Your jewelry should last generations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="testimonial">
+            <blockquote>"George helped design my engagement ring and it exceeded all my expectations! He really listened to what I wanted and suggested details I never would have thought of. The craftsmanship is absolutely stunning."</blockquote>
+            <cite>— Maria Rodriguez</cite>
+        </div>
+        <div class="testimonial">
+            <blockquote>"Been going here for years. Fixed my grandfather's pocket watch when two other places said it couldn't be done. Fair prices and they actually care about their work."</blockquote>
+            <cite>— David Chen</cite>
+        </div>
+        <div class="testimonial">
+            <blockquote>"I needed my mother's vintage bracelet repaired for her 70th birthday and they had it looking brand new in just 3 days! George and his team are so knowledgeable and trustworthy. Won't go anywhere else."</blockquote>
+            <cite>— Jennifer Williams</cite>
+        </div>
+    </section>
+
+    <!-- Services as Solutions -->
+    <section class="services" id="services">
+        <h2>How We Help Tell Your Story</h2>
+        <div class="service-grid">
+            <div class="service">
+                <h3>Custom Engagement Ring Design</h3>
+                <p>Because your love story is one-of-a-kind. We create rings that capture your unique journey, working with you from concept to "yes!"</p>
+            </div>
+            <div class="service">
+                <h3>Jewelry Repair & Restoration</h3>
+                <p>That broken clasp? That worn setting? They're not just repairs—they're rescuing memories. We bring treasured pieces back to life.</p>
+            </div>
+            <div class="service">
+                <h3>Watch Battery Replacement & Repair</h3>
+                <p>Time stops for no one, but we can keep it ticking. From simple batteries to complex mechanisms, we handle timepieces with care.</p>
+            </div>
+            <div class="service">
+                <h3>Pearl Restringing</h3>
+                <p>Pearls carry elegance through generations. We restring with silk thread and hand-knot each pearl, ensuring your heirloom stays secure.</p>
+            </div>
+            <div class="service">
+                <h3>Jewelry Appraisals & Insurance Documentation</h3>
+                <p>Know your jewelry's worth—both in value and in story. Our certified appraisals protect your investments and your peace of mind.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery full-width" id="gallery">
+        <h2>Stories We've Helped Tell</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1613945408026-6732d875e701?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxNXx8ZGlhbW9uZCUyMGVuZ2FnZW1lbnQlMjByaW5nJTIwY2xvc2V1cCUyMGJva2VofGVufDB8MHx8fDE3NjQ4NjEwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Diamond engagement ring">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1725033796942-bd6100a5b838?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHw0fHxnb2xkJTIwbmVja2xhY2UlMjBqZXdlbHJ5JTIwcGhvdG9ncmFwaHl8ZW58MHwwfHx8MTc2NDgyNTUzN3ww&ixlib=rb-4.1.0&q=80&w=1080" alt="Gold necklace">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1669623254608-47728bbdca33?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMzB8fGx1eHVyeSUyMHdhdGNoJTIwdGltZXBpZWNlfGVufDB8MHx8fDE3NjQ4NjIxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Luxury watch">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1599029576074-2f79b6c25401?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMTZ8fHBlYXJsJTIwZWFycmluZ3MlMjBlbGVnYW50fGVufDB8MHx8fDE3NjQ4NjEwOTl8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Pearl earrings">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1603561596973-8166e9e089d1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxNHx8Z2Vtc3RvbmUlMjByaW5nJTIwc2FwcGhpcmUlMjBydWJ5fGVufDB8MHx8fDE3NjQ4NjIxMTB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Gemstone ring">
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1674329042475-de1a95b4ca62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w4MzgyMjB8MHwxfHNlYXJjaHwxMDd8fGpld2VscnklMjBkaXNwbGF5JTIwdmVsdmV0JTIwbHV4dXJ5fGVufDB8MHx8fDE3NjQ4MjU1NDB8MA&ixlib=rb-4.1.0&q=80&w=1080" alt="Jewelry display">
+            </div>
+        </div>
+        <div class="gallery-credits">
+            Photo credits: Sabrianna, Carmen Roman, Kent Lâm, Jonathan Borba, Nadiia Shevchenko
+        </div>
+    </section>
+
+    <!-- Contact/Invitation -->
+    <section class="invitation" id="contact">
+        <h2>Ready to Create Your Story?</h2>
+        <p>Whether it's a custom piece, a treasured repair, or finding the perfect gift—let's talk about what matters to you.</p>
+        
+        <form id="contactForm">
+            <input type="hidden" name="websiteId" value="0f5903203f848387338474fa5a8ac237">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email" required>
+            <input type="tel" name="phone" placeholder="Your phone">
+            <textarea name="message" placeholder="Tell us about your project..." required></textarea>
+            <button type="submit">Start the Conversation</button>
+            <div id="formStatus"></div>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>George's Jewelry</strong></p>
+        <p>Where Every Piece Tells Your Story</p>
+        <p>118 French St, New Brunswick, NJ 08901</p>
+        <p><a href="tel:6317108938">631-710-8938</a> | <a href="mailto:ralph_farah_2001@hotmail.com">ralph_farah_2001@hotmail.com</a></p>
+        <p style="margin-top: 2rem; opacity: 0.7;">© 2024 George's Jewelry. Crafting stories for 20 years.</p>
+    </footer>
+
+    <script>
+        // Form submission
+        document.getElementById('contactForm').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;b.textContent='Sending...';try{const r=await fetch('https://no-website-finder.onrender.com/api/form-submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({websiteId:e.target.querySelector('[name=websiteId]').value,name:e.target.querySelector('[name=name]').value,email:e.target.querySelector('[name=email]').value,phone:e.target.querySelector('[name=phone]').value,message:e.target.querySelector('[name=message]').value})});const d=await r.json();document.getElementById('formStatus').textContent=d.success?'✓ Sent!':'✗ Error';document.getElementById('formStatus').style.color=d.success?'#22c55e':'#ef4444';}catch(err){document.getElementById('formStatus').textContent='✗ Failed';}b.disabled=false;b.textContent='Start the Conversation';});
+
+        // Navigation
+        const navbar = document.getElementById('navbar');
+        const hamburger = document.getElementById('hamburger');
+        let lastScroll = 0;
+
+        // Show/hide nav on scroll
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 100) {
+                if (currentScroll > lastScroll) {
+                    navbar.classList.remove('visible');
+                } else {
+                    navbar.classList.add('visible');
+                }
+            } else {
+                navbar.classList.remove('visible');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu
+        hamburger.addEventListener('click', () => {
+            navbar.classList.toggle('active');
+            hamburger.classList.toggle('active');
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('active');
+                hamburger.classList.remove('active');
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    // For testimonials, add staggered animation
+                    if (entry.target.classList.contains('testimonial')) {
+                        entry.target.classList.add('visible');
+                    }
+                    
+                    // For services, add staggered animation
+                    if (entry.target.classList.contains('service')) {
+                        entry.target.classList.add('visible');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        document.querySelectorAll('.testimonial').forEach(el => observer.observe(el));
+        document.querySelectorAll('.service').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
